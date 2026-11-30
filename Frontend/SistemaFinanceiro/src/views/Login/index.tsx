@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom";
-import { Button, Typography } from "@mui/material";
+import { Button, Divider, Typography } from "@mui/material";
 import LoginForm from "./components/LoginForm";
 import LoginIllustration from "./components/LoginIllustration";
 import { Container, LeftPanel, FormWrapper } from "./styles";
@@ -20,10 +19,16 @@ export default function Login() {
             onSubmit={submit}
             error={error}
           />
-          <Button component={Link} to="/recuperar-senha">
-            Esqueci minha senha
-          </Button>
-          <Button disabled={busy} onClick={alternarModo}>
+          <Divider sx={{ my: 3, color: "text.secondary", fontSize: 13 }}>
+            ou
+          </Divider>
+          <Button
+            variant="outlined"
+            size="large"
+            fullWidth
+            disabled={busy}
+            onClick={alternarModo}
+          >
             {creating ? "Voltar ao login" : "Criar cadastro"}
           </Button>
         </FormWrapper>

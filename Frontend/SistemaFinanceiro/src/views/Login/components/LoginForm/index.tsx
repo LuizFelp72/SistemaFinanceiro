@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { Link as RouterLink } from "react-router-dom";
 import {
   TextField,
   Button,
   InputAdornment,
   IconButton,
   Alert,
+  Link as MuiLink,
 } from "@mui/material";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
@@ -108,6 +110,16 @@ function LoginForm({ onSubmit, error, creating }: LoginFormProps) {
             : undefined,
         })}
       />
+
+      <MuiLink
+        component={RouterLink}
+        to="/recuperar-senha"
+        variant="body2"
+        underline="hover"
+        sx={{ alignSelf: "flex-end", mt: -1 }}
+      >
+        Esqueci minha senha
+      </MuiLink>
 
       <Button
         disabled={isSubmitting}
