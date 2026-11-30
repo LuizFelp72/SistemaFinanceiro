@@ -11,6 +11,7 @@ import {
   Stack,
   TextField,
 } from "@mui/material";
+import MoneyField from "../../../components/MoneyField";
 import { tipos } from "../accounts";
 import { useAccountForm, type Action } from "../useAccountForm";
 
@@ -21,10 +22,8 @@ interface Props {
 }
 
 export default function AccountDialog({ action, close, saved }: Props) {
-  const { conta, removing, busy, error, submit } = useAccountForm(
-    action,
-    saved,
-  );
+  const { conta, removing, moeda, setMoeda, busy, error, submit } =
+    useAccountForm(action, saved);
   return (
     <Dialog
       open
@@ -67,24 +66,21 @@ export default function AccountDialog({ action, close, saved }: Props) {
                     </MenuItem>
                   ))}
                 </TextField>
-                <TextField
+                <MoneyField
                   name="saldo"
                   required
                   label="Saldo inicial"
-                  defaultValue={conta?.saldo_inicial ?? "0,00"}
-                  helperText="Use até duas casas decimais."
-                  slotProps={{
-                    htmlInput: {
-                      inputMode: "decimal",
-                      pattern: "-?[0-9]{1,13}([.,][0-9]{1,2})?",
-                    },
-                  }}
+                  currency={moeda}
+                  defaultValue={conta?.saldo_inicial ?? "0"}
+                  allowNegative
+                  helperText="Digite apenas números; use - para saldo negativo."
                 />
                 <TextField
                   name="moeda"
                   required
                   label="Moeda"
-                  defaultValue={conta?.moeda ?? "BRL"}
+                  value={moeda}
+                  onChange={(e) => setMoeda(e.target.value)}
                   helperText="Código de três letras, como BRL."
                   slotProps={{
                     htmlInput: { maxLength: 3, pattern: "[a-zA-Z]{3}" },

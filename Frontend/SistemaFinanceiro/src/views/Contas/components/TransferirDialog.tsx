@@ -9,6 +9,7 @@ import {
   Stack,
   TextField,
 } from "@mui/material";
+import MoneyField from "../../../components/MoneyField";
 import type { Conta } from "../accounts";
 import { useTransferencia } from "../useTransferencia";
 
@@ -54,16 +55,11 @@ export default function TransferirDialog({
                 </MenuItem>
               ))}
             </TextField>
-            <TextField
+            <MoneyField
               label={`Valor em ${origem.moeda}`}
               name="valor"
               required
-              slotProps={{
-                htmlInput: {
-                  inputMode: "decimal",
-                  pattern: "[0-9]{1,13}([.,][0-9]{1,2})?",
-                },
-              }}
+              currency={origem.moeda}
             />
             <TextField
               type="date"

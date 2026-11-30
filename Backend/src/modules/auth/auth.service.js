@@ -19,12 +19,23 @@ function signToken(userId, version = 0) {
 
 async function register({ nome, email, senha }) {
   const hash = await bcrypt.hash(senha, 10);
+  const inTransaction = require("../../shared/transaction");
   try {
-    const { rows } = await pool.query(
-      `INSERT INTO users (nome, email, senha_hash) VALUES ($1, $2, $3) RETURNING ${publicFields}`,
-      [nome, email, hash]
-    );
-    return { user: rows[0], token: signToken(rows[0].id) };
+    const user = await inTransaction(async (db) => {
+      const { rows } = await db.query(
+        `INSERT INTO users (nome, email, senha_hash) VALUES ($1, $2, $3) RETURNING ${publicFields}`,
+        [nome, email, hash]
+      );
+      // Métodos de pagamento pré-estabelecidos (não são cadastrados pelo usuário).
+      await db.query(
+        `INSERT INTO payment_methods (usuario_id, nome, tipo) VALUES
+         ($1,'Pix','pix'),($1,'Dinheiro','dinheiro'),($1,'Cartão de crédito','credito'),
+         ($1,'Cartão de débito','debito'),($1,'Boleto','boleto'),($1,'Outro','outro')`,
+        [rows[0].id]
+      );
+      return rows[0];
+    });
+    return { user, token: signToken(user.id) };
   } catch (error) {
     if (error.code === "23505") throw new AppError(409, "E-mail já cadastrado.");
     throw error;

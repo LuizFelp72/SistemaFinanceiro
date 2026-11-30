@@ -1,10 +1,20 @@
 import {
-  Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Stack, TextField,
+  Alert,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  MenuItem,
+  Stack,
+  TextField,
 } from "@mui/material";
+import MoneyField from "../../../components/MoneyField";
 import { useOrcamentos } from "../context";
 
 export default function FormDialog() {
-  const { editing, busy, error, categories, currency, save, fecharEdicao } = useOrcamentos();
+  const { editing, busy, error, categories, currency, save, fecharEdicao } =
+    useOrcamentos();
   if (!editing) return null;
   return (
     <Dialog
@@ -32,14 +42,12 @@ export default function FormDialog() {
                 </MenuItem>
               ))}
             </TextField>
-            <TextField
+            <MoneyField
               required
               label={`Limite em ${currency}`}
               name="valor"
+              currency={currency}
               defaultValue={editing.amount}
-              slotProps={{
-                htmlInput: { inputMode: "decimal", pattern: "[0-9]{1,13}([.,][0-9]{1,2})?" },
-              }}
             />
           </Stack>
         </DialogContent>

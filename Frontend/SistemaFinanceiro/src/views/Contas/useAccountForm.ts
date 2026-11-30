@@ -3,8 +3,7 @@ import { api } from "../../services/api";
 import type { Conta } from "./accounts";
 
 export type Action =
-  | { mode: "new" }
-  | { mode: "edit" | "delete"; conta: Conta };
+  { mode: "new" } | { mode: "edit" | "delete"; conta: Conta };
 
 export function useAccountForm(
   action: Action,
@@ -12,6 +11,7 @@ export function useAccountForm(
 ) {
   const conta = action.mode === "new" ? undefined : action.conta;
   const removing = action.mode === "delete";
+  const [moeda, setMoeda] = useState(conta?.moeda ?? "BRL");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -48,5 +48,5 @@ export function useAccountForm(
     }
   }
 
-  return { conta, removing, busy, error, submit };
+  return { conta, removing, moeda, setMoeda, busy, error, submit };
 }
