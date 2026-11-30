@@ -67,7 +67,6 @@ function useContasState() {
     resumo: resumirContas(contas ?? []),
     error,
     reload,
-    /** Contas que podem receber transferência: ativas e de mesma moeda. */
     destinos: (origem: Conta) =>
       (contas ?? []).filter((c) => c.ativo && c.id !== origem.id && c.moeda === origem.moeda),
     action,
