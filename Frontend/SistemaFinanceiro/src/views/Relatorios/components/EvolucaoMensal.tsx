@@ -1,5 +1,6 @@
 import { Paper, Typography } from "@mui/material";
 import Chart from "../../../components/Chart";
+import { formatarMoeda } from "../../../utils/financeiro";
 import { useRelatorios } from "../context";
 
 export default function EvolucaoMensal() {
@@ -13,10 +14,25 @@ export default function EvolucaoMensal() {
         empty={vazio}
         label={`Receitas e despesas em ${currency} de ${year}`}
         option={{
-          tooltip: { trigger: "axis", renderMode: "richText" },
-          grid: { left: 54, right: 12, top: 18, bottom: 28 },
+          tooltip: {
+            trigger: "axis",
+            appendToBody: true,
+            confine: true,
+            extraCssText: "z-index:1500;",
+            textStyle: { fontSize: 12 },
+            valueFormatter: (value) => formatarMoeda(Number(value), currency),
+          },
+          grid: { left: 12, right: 16, top: 20, bottom: 16, containLabel: true },
           xAxis: { type: "category", data: months.map((m) => m.name) },
-          yAxis: { type: "value" },
+          yAxis: {
+            type: "value",
+            axisLabel: {
+              formatter: (value: number) =>
+                Math.abs(value) >= 1000
+                  ? `${currency} ${(value / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil`
+                  : `${currency} ${value.toLocaleString("pt-BR")}`,
+            },
+          },
           series: [
             {
               name: "Receitas",

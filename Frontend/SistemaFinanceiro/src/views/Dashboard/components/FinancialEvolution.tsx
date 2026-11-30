@@ -36,7 +36,10 @@ export default function FinancialEvolution({ pontos, empty, currency = "BRL" }: 
         option={{
           tooltip: {
             trigger: "axis",
-            renderMode: "richText",
+            appendToBody: true,
+            confine: true,
+            extraCssText: "z-index:1500;",
+            textStyle: { fontSize: 12 },
             valueFormatter: (value) => formatarMoeda(Number(value), currency),
           },
           grid: { left: 10, right: 12, top: 14, bottom: 12, containLabel: true },

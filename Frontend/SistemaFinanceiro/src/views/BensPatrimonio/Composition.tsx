@@ -5,7 +5,7 @@ import { formatarMoeda } from "../../utils/financeiro";
 import { Card } from "./styles";
 import { CATEGORIAS } from "./constants";
 
-export default function Composition({ bens }: { bens: Bem[] }) {
+export default function Composition({ bens, currency = "BRL" }: { bens: Bem[]; currency?: string }) {
   const dados = CATEGORIAS.map((categoria) => ({
     name: categoria.nome,
     value: bens.filter((bem) => bem.categoria === categoria.nome).reduce((total, bem) => total + bem.valorAtual, 0),
@@ -20,9 +20,9 @@ export default function Composition({ bens }: { bens: Bem[] }) {
         <Chart
           height={126}
           empty={total === 0}
-          label={`Composição patrimonial: ${dados.map((item) => `${item.name}, ${formatarMoeda(item.value)}`).join("; ")}.`}
+          label={`Composição patrimonial: ${dados.map((item) => `${item.name}, ${formatarMoeda(item.value, currency)}`).join("; ")}.`}
           option={{
-            tooltip: { trigger: "item", renderMode: "richText", valueFormatter: (value) => formatarMoeda(Number(value)) },
+            tooltip: { trigger: "item", appendToBody: true, confine: true, extraCssText: "z-index:1500;", textStyle: { fontSize: 12 }, valueFormatter: (value) => formatarMoeda(Number(value), currency) },
             series: [{ type: "pie", radius: ["60%", "88%"], label: { show: false }, labelLine: { show: false }, itemStyle: { borderColor: "#fff", borderWidth: 2 }, data: dados.filter((item) => item.value > 0) }],
           }}
         />

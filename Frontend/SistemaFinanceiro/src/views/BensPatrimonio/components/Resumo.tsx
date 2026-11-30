@@ -47,7 +47,7 @@ export default function Resumo() {
           </Typography>
         </Card>
       ))}
-      <Composition bens={bens} />
+      <Composition bens={bens} currency={moeda} />
     </Summary>
   );
 }

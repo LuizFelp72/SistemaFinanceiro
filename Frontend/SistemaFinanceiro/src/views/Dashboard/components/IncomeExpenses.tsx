@@ -18,7 +18,7 @@ export default function IncomeExpenses({ receitas, despesas, currency = "BRL" }:
             empty={total === 0}
             label={`Receitas de ${formatarMoeda(receitas, currency)} e despesas de ${formatarMoeda(despesas, currency)}.`}
             option={{
-              tooltip: { trigger: "item", confine: true, extraCssText: "z-index:10;", textStyle: { fontSize: 12 }, valueFormatter: (value) => formatarMoeda(Number(value), currency) },
+              tooltip: { trigger: "item", appendToBody: true, confine: true, extraCssText: "z-index:1500;", textStyle: { fontSize: 12 }, valueFormatter: (value) => formatarMoeda(Number(value), currency) },
               series: [{
                 name: "Movimentações",
                 type: "pie",
