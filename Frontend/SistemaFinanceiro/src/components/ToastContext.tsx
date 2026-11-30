@@ -3,10 +3,16 @@ import { Alert, Snackbar } from "@mui/material";
 import { ToastContext, type ToastSeverity } from "./toast";
 
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [toast, setToast] = useState<{ message: string; severity: ToastSeverity } | null>(null);
-  const notify = useCallback((message: string, severity: ToastSeverity = "success") => {
-    setToast({ message, severity });
-  }, []);
+  const [toast, setToast] = useState<{
+    message: string;
+    severity: ToastSeverity;
+  } | null>(null);
+  const notify = useCallback(
+    (message: string, severity: ToastSeverity = "success") => {
+      setToast({ message, severity });
+    },
+    [],
+  );
   return (
     <ToastContext.Provider value={notify}>
       {children}
@@ -17,7 +23,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
       >
         {toast ? (
-          <Alert severity={toast.severity} variant="filled" onClose={() => setToast(null)}>
+          <Alert
+            severity={toast.severity}
+            variant="filled"
+            onClose={() => setToast(null)}
+          >
             {toast.message}
           </Alert>
         ) : undefined}

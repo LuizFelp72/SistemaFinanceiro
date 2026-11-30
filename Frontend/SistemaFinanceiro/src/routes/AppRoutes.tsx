@@ -43,13 +43,23 @@ function AppRoutes() {
           <Route path="/" element={<MainLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="dashboard" element={<Dashboard />} />
-            <Route path="*" element={<Box><h1>Página indisponível</h1><Link to="/contas">Voltar para Contas</Link></Box>} />
-            <Route path="metas" element={<Catalogo resource="goals"/>}/>
-            <Route path="categorias" element={<Catalogo resource="categories"/>}/>
-            
-            <Route path="relatorios" element={<Relatorios/>}/>
-            <Route path="orcamentos" element={<Orcamentos/>}/>
-            <Route path="configuracoes" element={<Configuracoes/>}/>
+            <Route
+              path="*"
+              element={
+                <Box>
+                  <h1>Página indisponível</h1>
+                  <Link to="/contas">Voltar para Contas</Link>
+                </Box>
+              }
+            />
+            <Route path="metas" element={<Catalogo resource="goals" />} />
+            <Route
+              path="categorias"
+              element={<Catalogo resource="categories" />}
+            />
+            <Route path="relatorios" element={<Relatorios />} />
+            <Route path="orcamentos" element={<Orcamentos />} />
+            <Route path="configuracoes" element={<Configuracoes />} />
             <Route path="contas" element={<Contas />} />
             <Route path="transacoes" element={<Transacoes />} />
             <Route path="bens-patrimonio" element={<BensPatrimonio />} />
