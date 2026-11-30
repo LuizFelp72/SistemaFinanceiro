@@ -14,7 +14,10 @@ module.exports = createService({
         ensureFound(await repository.remove(userId, id), notFound);
       } catch (error) {
         if (error.code === "23001" || error.code === "23503") {
-          throw new AppError(409, "Método de pagamento com transações vinculadas não pode ser excluído. Desative-o com ativo: false.");
+          throw new AppError(
+            409,
+            "Método de pagamento com transações vinculadas não pode ser excluído. Desative-o com ativo: false.",
+          );
         }
         throw error;
       }
