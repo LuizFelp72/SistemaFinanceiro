@@ -11,24 +11,40 @@ function ensureFound(record, message) {
 function createService({ repository, notFound, overrides = {} }) {
   return {
     list: (userId, filters) => repository.list(userId, filters),
-    async find(userId, id) { return ensureFound(await repository.find(userId, id), notFound); },
+    async find(userId, id) {
+      return ensureFound(await repository.find(userId, id), notFound);
+    },
     create: (userId, data) => repository.create(userId, data),
-    async update(userId, id, data) { return ensureFound(await repository.update(userId, id, data), notFound); },
-    async remove(userId, id) { ensureFound(await repository.remove(userId, id), notFound); },
+    async update(userId, id, data) {
+      return ensureFound(await repository.update(userId, id, data), notFound);
+    },
+    async remove(userId, id) {
+      ensureFound(await repository.remove(userId, id), notFound);
+    },
     ...overrides,
   };
 }
 
 function createCrudController({ dto, service }) {
   return {
-    async list(req, res) { res.json(await service.list(req.user.id, dto.filters(req.query))); },
-    async find(req, res) { res.json(await service.find(req.user.id, uuid(req.params.id))); },
+    async list(req, res) {
+      res.json(await service.list(req.user.id, dto.filters(req.query)));
+    },
+    async find(req, res) {
+      res.json(await service.find(req.user.id, uuid(req.params.id)));
+    },
     async create(req, res) {
       const record = await service.create(req.user.id, dto.parse(req.body));
       res.status(201).location(`${req.baseUrl}/${record.id}`).json(record);
     },
     async update(req, res) {
-      res.json(await service.update(req.user.id, uuid(req.params.id), dto.parse(req.body, true)));
+      res.json(
+        await service.update(
+          req.user.id,
+          uuid(req.params.id),
+          dto.parse(req.body, true),
+        ),
+      );
     },
     async remove(req, res) {
       await service.remove(req.user.id, uuid(req.params.id));
@@ -47,4 +63,9 @@ function createCrudRouter(controller) {
   return router;
 }
 
-module.exports = { ensureFound, createService, createCrudController, createCrudRouter };
+module.exports = {
+  ensureFound,
+  createService,
+  createCrudController,
+  createCrudRouter,
+};

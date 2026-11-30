@@ -11,6 +11,6 @@ module.exports = createRepository({
   table: "accounts",
   alias: "a",
   projection,
-  conditions: { ativo: p => `a.ativo = ${p}`, tipo: p => `a.tipo = ${p}` },
+  conditions: { ativo: (p) => `a.ativo = ${p}`, tipo: (p) => `a.tipo = ${p}` },
   orderBy: "a.nome, a.id",
 });
