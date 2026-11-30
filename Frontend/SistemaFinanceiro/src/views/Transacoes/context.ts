@@ -88,7 +88,6 @@ function useTransacoesState({ db, reloadRefs }: { db: Ledger; reloadRefs(): void
     [db, rows],
   );
 
-  /** Todo filtro alterado volta para a primeira página. */
   function aoFiltrar(setter: (valor: string) => void) {
     return (valor: string) => {
       setter(valor);

@@ -52,7 +52,7 @@ export default function Configuracoes() {
                 </Avatar>
                 <Typography variant="h6">{user?.nome}</Typography>
               </Stack>
-              <ProfileForm />
+              <ProfileForm key="perfil" />
             </Stack>
           ) : (
             <Stack spacing={2}>
@@ -60,7 +60,7 @@ export default function Configuracoes() {
                 Sessão atual
               </Typography>
               <Typography>Conectado como {user?.email}.</Typography>
-              <ProfileForm password />
+              <ProfileForm key="senha" password />
               <Button
                 color="error"
                 variant="outlined"

@@ -1,9 +1,5 @@
 import { createContext, createElement, useContext, type ReactNode } from "react";
 
-/**
- * Cria o par Provider/hook de uma view: a lógica fica em `useValue`
- * e os componentes de design apenas consomem o resultado.
- */
 export function createViewContext<P extends object, V extends object>(
   name: string,
   useValue: (props: P) => V,

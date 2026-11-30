@@ -4,7 +4,6 @@ import { createViewContext } from "../../utils/createViewContext";
 import { baixarCsv } from "../../utils/csv";
 import { centavos, dinheiro } from "../Contas/accounts";
 
-/** Centavos em decimal com vírgula, como as planilhas em pt-BR esperam. */
 function decimalCsv(n: bigint) {
   const magnitude = n < 0n ? -n : n;
   const fracao = String(magnitude % 100n).padStart(2, "0");
