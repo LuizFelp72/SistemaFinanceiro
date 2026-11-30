@@ -57,6 +57,15 @@ function useTransacoesState({ db, reloadRefs }: { db: Ledger; reloadRefs(): void
     })
       .then((batch) => {
         if (controller.signal.aborted) return;
+        // Exclusões (inclusive em outra sessão) podem reduzir a última página.
+        const lastPage = Math.max(0, Math.ceil(batch.total / rowsPerPage) - 1);
+        if (page > lastPage) {
+          setRows([]);
+          setTotal(batch.total);
+          setError("");
+          setPage(lastPage);
+          return; // A mudança de página busca os registros do intervalo válido.
+        }
         setRows(
           batch.data.map((row) =>
             Object.fromEntries(Object.entries(row).map(([k, v]) => [k, String(v ?? "")])),
@@ -72,7 +81,7 @@ function useTransacoesState({ db, reloadRefs }: { db: Ledger; reloadRefs(): void
         setFetchedKey(requestKey);
       });
     return () => controller.abort();
-  }, [queryString, requestKey, datasInvalidas]);
+  }, [queryString, requestKey, datasInvalidas, page, rowsPerPage]);
 
   const transacoes = useMemo(
     () => presentTransactions({ ...db, transactions: rows }),
