@@ -34,8 +34,10 @@ function Resumo({db}:{db:Ledger}) {
   const mesInicial = meses[0] ?? dataISO(new Date()).slice(0, 7);
   const [periodo, setPeriodo] = useState(mesInicial);
   const periodoAtual = periodo === "todos" || meses.includes(periodo) ? periodo : mesInicial;
+  const datas = transacoes.map((transacao) => transacao.data).sort();
+  const hoje = dataISO(new Date());
   const limites = periodoAtual === "todos"
-    ? { inicio: limitesDoMes(meses.at(-1) ?? mesInicial).inicio, fim: limitesDoMes(mesInicial).fim }
+    ? { inicio: datas[0] ?? limitesDoMes(mesInicial).inicio, fim: [datas.at(-1) ?? hoje, hoje].sort().at(-1)! }
     : limitesDoMes(periodoAtual);
   const noPeriodo = transacoes.filter((transacao) => transacao.data >= limites.inicio && transacao.data <= limites.fim);
   const consideradas = transacoes.filter((transacao) => transacao.status === "concluída");

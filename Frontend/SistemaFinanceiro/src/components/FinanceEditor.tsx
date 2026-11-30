@@ -1,9 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Stack, TextField } from "@mui/material";
 import { api } from "../services/api";
-import { type Ledger, type Row } from "../services/finance";
+import { label, type Ledger, type Row } from "../services/finance";
 import { fields, singular, type Editable } from "./financeFields";
 import { useToast } from "./toast";
+import MoneyField from "./MoneyField";
+const moedaDe = (resource: Editable, db: Ledger, values: Row) =>
+  resource === "assets" ? (values.moeda || "BRL").trim().toUpperCase() :
+  resource === "transactions" ? db.accounts.find(a => a.id === values.conta_id)?.moeda || "BRL" : "BRL";
 export type EditAction = { mode: "create" | "edit" | "delete"; row?: Row };
 export default function FinanceEditor({ resource, db, action, close, saved }: { resource: Editable; db: Ledger; action: EditAction; close(): void; saved(): void }) {
   const notify = useToast();
@@ -38,11 +42,13 @@ export default function FinanceEditor({ resource, db, action, close, saved }: { 
     <DialogTitle id="resource-title">{removing ? "Excluir" : action.row ? "Editar" : "Cadastrar"} {singular[resource]}</DialogTitle>
     <DialogContent><Stack spacing={2} sx={{ pt:1 }}>
       {error && <Alert severity="error">{error}</Alert>}
-      {removing ? <p>Excluir <strong>{action.row?.nome || action.row?.descricao}</strong>?</p> : inputs.map((f,i) =>
+      {removing ? <p>Excluir <strong>{action.row?.nome || action.row?.descricao}</strong>?</p> : inputs.map((f,i) => f.kind === "money" ?
+        <MoneyField key={f.key} autoFocus={!i} label={f.title} name={f.key} required={!f.optional} currency={moedaDe(resource,db,values)}
+          value={values[f.key] ?? ""} onValueChange={raw => change(f.key,raw)} slotProps={{ inputLabel:{ shrink:true } }} /> :
         <TextField key={f.key} autoFocus={!i} label={f.title} name={f.key} required={!f.optional} select={f.kind === "select"}
           type={f.kind === "date" ? "date" : "text"} value={values[f.key] ?? ""} onChange={e => change(f.key,e.target.value)}
-          helperText={f.kind === "select" && !f.optional && !f.options?.length ? "Cadastre uma opção compatível para continuar." : undefined}
-          slotProps={{ inputLabel:{ shrink:true },htmlInput: f.kind === "money" ? { inputMode:"decimal",pattern:"[0-9]{1,13}([.,][0-9]{1,2})?" } : f.key === "data_limite" ? { min:values.data_inicio } : {} }}>
+          helperText={f.kind === "select" && !f.options?.length ? (f.key === "categoria_id" ? `Nenhuma categoria de ${label(String(values.tipo || "despesa"))} cadastrada. Crie uma em Categorias com esse tipo.` : !f.optional ? "Cadastre uma opção compatível para continuar." : undefined) : undefined}
+          slotProps={{ inputLabel:{ shrink:true },htmlInput: f.key === "data_limite" ? { min:values.data_inicio } : {} }}>
           {f.kind === "select" ? [<MenuItem key="" value="">{f.optional ? "Nenhum" : "Selecione"}</MenuItem>,...(f.options ?? []).map(([key,title]) => <MenuItem key={key} value={key}>{title}</MenuItem>)] : undefined}
         </TextField>)}
     </Stack></DialogContent>

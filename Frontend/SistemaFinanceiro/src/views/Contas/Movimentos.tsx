@@ -3,6 +3,7 @@ import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, 
 import { api } from "../../services/api";
 import { formatarData } from "../../utils/financeiro";
 import { centavos, dinheiro, type Conta } from "./accounts";
+import MoneyField from "../../components/MoneyField";
 
 export function Extrato({ conta, close }: { conta: Conta; close(): void }) {
   const [page, setPage] = useState(1);
@@ -54,7 +55,7 @@ export function Transferir({ origem, destinos, close, saved }: { origem: Conta; 
     <DialogContent><Stack spacing={2} sx={{ pt: 1 }}>
       {error && <Alert severity="error">{error}</Alert>}
       <TextField select label="Conta de destino" name="destino" required defaultValue="">{destinos.map(c => <MenuItem key={c.id} value={c.id}>{c.nome}</MenuItem>)}</TextField>
-      <TextField label={`Valor em ${origem.moeda}`} name="valor" required slotProps={{ htmlInput: { inputMode: "decimal", pattern: "[0-9]{1,13}([.,][0-9]{1,2})?" } }} />
+      <MoneyField label={`Valor em ${origem.moeda}`} name="valor" required currency={origem.moeda} />
       <TextField type="date" label="Data" name="data" required slotProps={{ inputLabel: { shrink: true } }} />
       <TextField label="Descrição" name="descricao" required defaultValue="Transferência entre contas" />
     </Stack></DialogContent>

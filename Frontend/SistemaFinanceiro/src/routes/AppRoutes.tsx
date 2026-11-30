@@ -46,7 +46,7 @@ function AppRoutes() {
             <Route path="*" element={<Box><h1>Página indisponível</h1><Link to="/contas">Voltar para Contas</Link></Box>} />
             <Route path="metas" element={<Catalogo resource="goals"/>}/>
             <Route path="categorias" element={<Catalogo resource="categories"/>}/>
-            <Route path="metodos-pagamento" element={<Catalogo resource="payment-methods"/>}/>
+            
             <Route path="relatorios" element={<Relatorios/>}/>
             <Route path="orcamentos" element={<Orcamentos/>}/>
             <Route path="configuracoes" element={<Configuracoes/>}/>

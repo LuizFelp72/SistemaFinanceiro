@@ -27,7 +27,7 @@ export default function CategoryDistribution({ categorias, currency = "BRL" }: {
           empty={total === 0}
           label={`Despesas por categoria: ${categorias.map((item) => `${item.name}, ${formatarMoeda(item.value, currency)}`).join("; ")}.`}
           option={{
-            tooltip: { trigger: "item", renderMode: "richText", valueFormatter: (value) => formatarMoeda(Number(value), currency) },
+            tooltip: { trigger: "item", confine: true, extraCssText: "z-index:10;", textStyle: { fontSize: 12 }, valueFormatter: (value) => formatarMoeda(Number(value), currency) },
             series: [{
               type: "pie",
               radius: ["56%", "80%"],

@@ -6,6 +6,7 @@ import { centavos, dinheiro } from "../Contas/accounts";
 import FinanceData from "../../components/FinanceData";
 import { Metrics, PageHeader } from "../../components/FinancePage";
 import { useToast } from "../../components/toast";
+import MoneyField from "../../components/MoneyField";
 import { type Ledger } from "../../services/finance";
 
 import { dataISO } from "../Dashboard/dashboard.utils";
@@ -60,7 +61,7 @@ function Budget({db,reload}:{db:Ledger;reload():void}){
       </Paper>;})}</Box>
     {editing && <Dialog open fullWidth maxWidth="xs" onClose={busy?undefined:()=>setEditing(null)} aria-labelledby="budget-title"><form onSubmit={save}><DialogTitle id="budget-title">Limite mensal</DialogTitle><DialogContent><Stack spacing={2} sx={{pt:1}}>
       {error && <Alert severity="error">{error}</Alert>}<TextField select name="categoria" required label="Categoria" defaultValue={editing.category}>{categories.map(c=><MenuItem key={c.id} value={c.id}>{c.nome}</MenuItem>)}</TextField>
-      <TextField required label={`Limite em ${currency}`} name="valor" defaultValue={editing.amount} slotProps={{htmlInput:{inputMode:"decimal",pattern:"[0-9]{1,13}([.,][0-9]{1,2})?"}}}/></Stack></DialogContent>
+      <MoneyField required label={`Limite em ${currency}`} name="valor" currency={currency} defaultValue={editing.amount}/></Stack></DialogContent>
       <DialogActions><Button onClick={()=>setEditing(null)}>Cancelar</Button><Button type="submit" disabled={busy} variant="contained">Salvar orçamento</Button></DialogActions></form></Dialog>}
     {deleting && <Dialog open onClose={()=>setDeleting(null)} aria-labelledby="budget-delete"><DialogTitle id="budget-delete">Excluir este limite mensal?</DialogTitle>{error && <Alert severity="error">{error}</Alert>}<DialogActions><Button onClick={()=>setDeleting(null)}>Cancelar</Button><Button color="error" disabled={busy} onClick={()=>persist("DELETE",deleting)}>Excluir</Button></DialogActions></Dialog>}
   </Stack>;
