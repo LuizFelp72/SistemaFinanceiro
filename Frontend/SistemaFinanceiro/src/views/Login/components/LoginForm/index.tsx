@@ -3,7 +3,6 @@ import { useForm } from "react-hook-form";
 import {
   TextField,
   Button,
-
   InputAdornment,
   IconButton,
   Alert,
@@ -38,7 +37,18 @@ function LoginForm({ onSubmit, error, creating }: LoginFormProps) {
     <Form onSubmit={handleSubmit(onSubmit)}>
       {error && <Alert severity="error">{error}</Alert>}
 
-      {creating && <TextField label="Nome" autoComplete="name" fullWidth error={!!errors.nome} helperText={errors.nome?.message} {...register("nome", { validate: v => !!v?.trim() || "Informe seu nome" })} />}
+      {creating && (
+        <TextField
+          label="Nome"
+          autoComplete="name"
+          fullWidth
+          error={!!errors.nome}
+          helperText={errors.nome?.message}
+          {...register("nome", {
+            validate: (v) => !!v?.trim() || "Informe seu nome",
+          })}
+        />
+      )}
       <TextField
         type="email"
         autoComplete="email"
@@ -91,10 +101,21 @@ function LoginForm({ onSubmit, error, creating }: LoginFormProps) {
             ),
           },
         }}
-        {...register("password", { required: "Senha é obrigatória", minLength: creating ? { value: 8, message: "Use pelo menos 8 caracteres" } : undefined })}
+        {...register("password", {
+          required: "Senha é obrigatória",
+          minLength: creating
+            ? { value: 8, message: "Use pelo menos 8 caracteres" }
+            : undefined,
+        })}
       />
 
-      <Button disabled={isSubmitting} type="submit" variant="contained" fullWidth size="large">
+      <Button
+        disabled={isSubmitting}
+        type="submit"
+        variant="contained"
+        fullWidth
+        size="large"
+      >
         {isSubmitting ? "Aguarde…" : creating ? "Criar conta" : "Entrar"}
       </Button>
     </Form>

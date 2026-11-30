@@ -5,7 +5,10 @@ interface State {
   hasError: boolean;
 }
 
-export default class ErrorBoundary extends Component<{ children: ReactNode }, State> {
+export default class ErrorBoundary extends Component<
+  { children: ReactNode },
+  State
+> {
   state: State = { hasError: false };
 
   static getDerivedStateFromError(): State {
@@ -19,7 +22,9 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, St
   render() {
     if (!this.state.hasError) return this.props.children;
     return (
-      <Box sx={{ minHeight: "100vh", display: "grid", placeItems: "center", p: 3 }}>
+      <Box
+        sx={{ minHeight: "100vh", display: "grid", placeItems: "center", p: 3 }}
+      >
         <Paper sx={{ maxWidth: 460, p: 3 }}>
           <Stack spacing={2}>
             <Typography component="h1" variant="h6">
@@ -28,7 +33,10 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, St
             <Alert severity="error">
               Ocorreu um erro inesperado ao renderizar esta tela.
             </Alert>
-            <Button variant="contained" onClick={() => window.location.reload()}>
+            <Button
+              variant="contained"
+              onClick={() => window.location.reload()}
+            >
               Recarregar página
             </Button>
           </Stack>

@@ -26,12 +26,22 @@ interface ChartProps {
   empty?: boolean;
 }
 
-export default function Chart({ option, label, height = 230, empty }: ChartProps) {
+export default function Chart({
+  option,
+  label,
+  height = 230,
+  empty,
+}: ChartProps) {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   if (empty) {
     return (
       <Box
-        sx={{ height, display: "grid", placeItems: "center", textAlign: "center" }}
+        sx={{
+          height,
+          display: "grid",
+          placeItems: "center",
+          textAlign: "center",
+        }}
       >
         <Typography variant="body2" color="text.secondary">
           Nenhum dado para o período selecionado.
