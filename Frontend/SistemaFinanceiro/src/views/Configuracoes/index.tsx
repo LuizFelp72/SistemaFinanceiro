@@ -10,7 +10,6 @@ import {
   Tabs,
   Typography,
 } from "@mui/material";
-import { Link } from "react-router-dom";
 import { useAuth } from "../../auth/session";
 import { PageHeader } from "../../components/FinancePage";
 export default function Configuracoes() {
@@ -20,7 +19,7 @@ export default function Configuracoes() {
     <Stack spacing={3}>
       <PageHeader
         title="Configurações"
-        subtitle="Gerencie seu perfil e suas formas de pagamento"
+        subtitle="Gerencie seu perfil e sua segurança"
       />
       <Box
         sx={{
@@ -38,7 +37,6 @@ export default function Configuracoes() {
             onChange={(_, v) => setTab(v)}
           >
             <Tab value="perfil" label="Perfil" />
-            <Tab value="pagamentos" label="Pagamentos" />
             <Tab value="seguranca" label="Segurança" />
           </Tabs>
         </Paper>
@@ -55,23 +53,6 @@ export default function Configuracoes() {
                 <Typography variant="h6">{user?.nome}</Typography>
               </Stack>
               <ProfileForm />
-            </Stack>
-          ) : tab === "pagamentos" ? (
-            <Stack spacing={2}>
-              <Typography component="h2" variant="h6">
-                Métodos de pagamento
-              </Typography>
-              <Typography>
-                Escolha os métodos disponíveis ao registrar uma transação.
-              </Typography>
-              <Button
-                component={Link}
-                to="/metodos-pagamento"
-                variant="outlined"
-                sx={{ alignSelf: "start" }}
-              >
-                Gerenciar métodos
-              </Button>
             </Stack>
           ) : (
             <Stack spacing={2}>
